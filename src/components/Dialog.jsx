@@ -2,27 +2,56 @@ import React, { useEffect, useRef } from 'react'
 
 export default function Dialog({ title, onClose, children, footer }) {
   const panelRef = useRef(null)
+  const firstRef = useRef(null);
+  const lastRef = useRef(null);
+  const triggerRef = useRef(null);
+
 
   useEffect(() => {
     function onKey(event) {
-      if (event.key === 'Escape') onClose()
+      if (event.key === "Escape") {onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const nextElement = event.shiftKey ? lastRef.current : firstRef.current;
+      const shouldWrap = event.shiftKey
+        ? document.activeElement === firstRef.current
+        : document.activeElement === lastRef.current;
+
+      if (shouldWrap) {
+        event.preventDefault();
+        nextElement.focus();
+      }
     }
-    document.addEventListener('keydown', onKey)
-    const previous = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    document.addEventListener("keydown", onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = previous
-    }
-  }, [onClose])
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [onClose]);
+
 
   useEffect(() => {
-    const first = panelRef.current && panelRef.current.querySelector('input, select, button')
-    if (first) first.focus()
-  }, [])
+    triggerRef.current = document.activeElement;
+    if (!panelRef.current) return;
+    const focusedElements = panelRef.current.querySelectorAll(
+      "input, select, button",
+    );
+    const first = focusedElements[0];
+    const last = focusedElements[focusedElements.length - 1];
+    firstRef.current = first;
+    lastRef.current = last;
+    if (first) first.focus();
+    return () => {
+      triggerRef.current.focus();
+    };
+  }, []);
+
 
   return (
-    <div className="dialog-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="dialog-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="dialog" role="dialog" aria-modal="true" aria-label={title} ref={panelRef}>
         <div className="dialog__head">
           <h3 className="dialog__title">{title}</h3>
