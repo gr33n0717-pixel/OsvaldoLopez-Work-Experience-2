@@ -1,4 +1,3 @@
-import React from 'react'
 
 export function SkeletonLine({ width = '100%' }) {
   return <span className="skeleton skeleton--line" style={{ width }} />

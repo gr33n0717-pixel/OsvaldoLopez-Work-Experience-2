@@ -1,4 +1,4 @@
-import React from 'react'
+
 import { describeType } from './eventTypes'
 
 const LOCALE = 'en-GB'
