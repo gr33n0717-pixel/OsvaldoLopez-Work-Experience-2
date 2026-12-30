@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import Dialog from '../components/Dialog'
 import { PLAN_ORDER } from '../utils/format'
 

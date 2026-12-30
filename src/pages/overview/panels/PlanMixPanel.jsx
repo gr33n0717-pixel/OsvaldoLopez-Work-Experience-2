@@ -1,4 +1,3 @@
-import React from 'react'
 import { PLAN_ORDER } from '../../../utils/format'
 
 export const meta = { key: 'plan-mix', title: 'Plan mix', order: 3 }

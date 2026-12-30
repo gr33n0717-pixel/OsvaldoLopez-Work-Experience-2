@@ -1,4 +1,3 @@
-import React from 'react'
 import { formatDateTime } from '../../../utils/format'
 
 export const meta = { key: 'recent-activity', title: 'Recent activity', order: 2, span: 2 }

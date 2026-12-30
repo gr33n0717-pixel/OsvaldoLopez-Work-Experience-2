@@ -1,4 +1,4 @@
-import React from 'react'
+
 import EventRow from './EventRow'
 import EmptyState from '../../components/EmptyState'
 

@@ -1,4 +1,3 @@
-import React from 'react'
 
 export default function StatCard({ label, value, hint, trend }) {
   let trendClass = ''

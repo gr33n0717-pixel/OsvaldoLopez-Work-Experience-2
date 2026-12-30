@@ -1,4 +1,3 @@
-import React from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import DashboardLayout from './layout/DashboardLayout'
 import OverviewPage from './pages/OverviewPage'

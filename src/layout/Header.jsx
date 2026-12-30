@@ -1,4 +1,4 @@
-import React from 'react'
+
 import AccountSwitcher from './AccountSwitcher'
 import { NAV_ITEMS } from './navigation'
 import { initials } from '../utils/format'

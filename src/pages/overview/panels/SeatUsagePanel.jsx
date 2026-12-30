@@ -1,4 +1,3 @@
-import React from 'react'
 import { formatNumber } from '../../../utils/format'
 
 export const meta = { key: 'seat-usage', title: 'Largest customers by seats', order: 4 }
