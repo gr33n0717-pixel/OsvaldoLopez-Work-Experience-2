@@ -1,34 +1,31 @@
-import EventRow from './EventRow'
-import EmptyState from '../../components/EmptyState'
-import { useEffect, useMemo, useState } from 'react'
-import { EVENT_TYPES } from './eventTypes'
+import EventRow from "./EventRow";
+import EmptyState from "../../components/EmptyState";
+import { useEffect, useMemo, useState } from "react";
 
-const SEARCH_DELAY_MS = 250
+const SEARCH_DELAY_MS = 250;
 
-export default function ActivityFeed({ events, compact, total }) {
-  const [query, setQuery] = useState('')
-  const [appliedQuery, setAppliedQuery] = useState('')
-  const [type, setType] = useState('all')
+export default function ActivityFeed({ events, compact, total, children }) {
+  const [query, setQuery] = useState("");
+  const [appliedQuery, setAppliedQuery] = useState("");
 
   useEffect(() => {
-    const timer = setTimeout(() => setAppliedQuery(query), SEARCH_DELAY_MS)
-    return () => clearTimeout(timer)
-  }, [query])
+    const timer = setTimeout(() => setAppliedQuery(query), SEARCH_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [query]);
 
-  const needle = appliedQuery.trim().toLowerCase()
+  const needle = appliedQuery.trim().toLowerCase();
 
-  const filteredEvents = useMemo(() => {
+  const filtered = useMemo(() => {
     return events.filter((event) => {
-      if (type !== 'all' && event.type !== type) return false
-      if (!needle) return true
+      if (!needle) return true;
 
       return (
         event.message.toLowerCase().includes(needle) ||
         event.actor.toLowerCase().includes(needle) ||
         event.target.toLowerCase().includes(needle)
-      )
-    })
-  }, [type, needle])
+      );
+    });
+  }, [events, needle]);
 
   return (
     <>
@@ -41,53 +38,28 @@ export default function ActivityFeed({ events, compact, total }) {
           onChange={(e) => setQuery(e.target.value)}
           aria-label="Search activity"
         />
-
-        <div className="chips">
-          <button
-            type="button"
-            className={`chip ${type === 'all' ? 'is-active' : ''}`}
-            onClick={() => setType('all')}
-          >
-            All
-          </button>
-
-          {EVENT_TYPES.map((entry) => (
-            <button
-              type="button"
-              key={entry.type}
-              className={`chip ${type === entry.type ? 'is-active' : ''}`}
-              onClick={() => setType(entry.type)}
-            >
-              {entry.label}
-            </button>
-          ))}
-        </div>
+        {children}
       </div>
       <div className="card">
+        {filtered.length > 0 ? (
+          <div className={`feed ${compact ? "feed--compact" : ""}`}>
+            <div className="feed__summary">
+              Showing {filtered.length} of {total}
+            </div>
 
-      {filteredEvents.length > 0 ? (
-        <div className={`feed ${compact ? 'feed--compact' : ''}`}>
-          <div className="feed__summary">
-            Showing {filteredEvents.length} of {total}
+            <ul className="feed__list">
+              {filtered.map((event) => (
+                <EventRow key={event.id} event={event} compact={compact} />
+              ))}
+            </ul>
           </div>
-
-          <ul className="feed__list">
-            {filteredEvents.map((event) => (
-              <EventRow
-                key={event.id}
-                event={event}
-                compact={compact}
-              />
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <EmptyState
-          title="No matching events"
-          body={`Nothing in the last ${total} events matches your filters.`}
-        />
-      )}
+        ) : (
+          <EmptyState
+            title="No matching events"
+            body={`Nothing in the last ${total} events matches your filters.`}
+          />
+        )}
       </div>
     </>
-  )
+  );
 }

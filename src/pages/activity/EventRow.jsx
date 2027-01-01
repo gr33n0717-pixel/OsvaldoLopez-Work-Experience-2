@@ -1,5 +1,5 @@
 
-import { memo, useEffect } from 'react'
+import { memo } from 'react'
 import { describeType } from './eventTypes'
 
 const LOCALE = 'en-GB'
@@ -61,10 +61,7 @@ function splitMessage(message, actor) {
 }
 
 function EventRow({ event, compact }) {
-useEffect(() => {
-  console.log('mount', event.type, event.id)
-  return () => console.log('unmount', event.type, event.id)
-}, [])
+
 
   const date = new Date(event.timestamp)
   const meta = describeType(event.type)
