@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 
 import PageHeader from "../components/PageHeader";
-import { TableSkeleton } from "../components/Skeleton";
 import ActivityFeed from "./activity/ActivityFeed";
 import { EVENT_TYPES } from "./activity/eventTypes";
 import { formatNumber } from "../utils/format";
@@ -67,9 +66,9 @@ export default function ActivityPage() {
             </button>
           </div>
         }
-      />
+        />
 
-      <div className="strip">
+        <div className="strip">
         {EVENT_TYPES.map((entry) => (
           <div className="strip__item" key={entry.type}>
             <span
@@ -82,15 +81,10 @@ export default function ActivityPage() {
             </span>
           </div>
         ))}
-      </div>
-
-      {loading ? (
-        <div className="card">
-          <TableSkeleton rows={12} columns={3} />
         </div>
-      ) : (
+
         <ActivityFeed
-          events={filtered} compact={density === "compact"} total={events.length}>
+          events={filtered} compact={density === "compact"} total={events.length} loading={loading}>
           <div className="chips">
             <button
               type="button"
@@ -112,7 +106,6 @@ export default function ActivityPage() {
             ))}
           </div>
         </ActivityFeed>
-      )}
     </div>
   );
 }

@@ -1,10 +1,11 @@
 import EventRow from "./EventRow";
 import EmptyState from "../../components/EmptyState";
 import { useEffect, useMemo, useState } from "react";
+import { TableSkeleton } from "../../components/Skeleton";
 
 const SEARCH_DELAY_MS = 250;
 
-export default function ActivityFeed({ events, compact, total, children }) {
+export default function ActivityFeed({ events, compact, total, children, loading }) {
   const [query, setQuery] = useState("");
   const [appliedQuery, setAppliedQuery] = useState("");
 
@@ -40,26 +41,34 @@ export default function ActivityFeed({ events, compact, total, children }) {
         />
         {children}
       </div>
-      <div className="card">
-        {filtered.length > 0 ? (
-          <div className={`feed ${compact ? "feed--compact" : ""}`}>
-            <div className="feed__summary">
-              Showing {filtered.length} of {total}
-            </div>
 
-            <ul className="feed__list">
-              {filtered.map((event) => (
-                <EventRow key={event.id} event={event} compact={compact} />
-              ))}
-            </ul>
+
+
+        {loading ? (
+          <div className="card">
+
+            <TableSkeleton rows={12} columns={3} />
           </div>
-        ) : (
-          <EmptyState
-            title="No matching events"
-            body={`Nothing in the last ${total} events matches your filters.`}
-          />
-        )}
-      </div>
+      ) : filtered.length > 0 ? (
+        <div className="card">
+        <div className={`feed ${compact ? "feed--compact" : ""}`}>
+          <div className="feed__summary">
+            Showing {filtered.length} of {total}
+          </div>
+
+          <ul className="feed__list">
+            {filtered.map((event) => (
+              <EventRow key={event.id} event={event} compact={compact} />
+            ))}
+          </ul>
+        </div>
+        </div>
+      ) : (
+        <EmptyState
+          title="No matching events"
+          body={`Nothing in the last ${total} events matches your filters.`}
+        />
+      )}
     </>
   );
 }
